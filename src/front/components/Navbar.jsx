@@ -46,12 +46,11 @@ export const Navbar = () => {
                     {!token ? (
                         <>
                             <Link to="/login" className="btn btn-outline-primary">Log In</Link>
-                            <Link to="/signup" className="btn btn-primary">Sign Up</Link>
+                            <Link to="/signup" className="btn btn-success">Sign Up</Link>
                         </>
                     ) : (
                         <>
-                            <Link to="/private" className="btn btn-outline-primary">Home</Link>
-                            <Link to="/favorites" className="btn btn-outline-secondary">Favorites</Link>
+                            <Link to="/private" className="btn btn-outline-primary">Private</Link>
                             <button onClick={handleLogout} className="btn btn-danger">Log Out</button>
                         </>
                     )}

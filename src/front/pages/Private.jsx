@@ -7,6 +7,7 @@ export const Private = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
+
         const fetchPrivateData = async () => {
             const token = sessionStorage.getItem("token");
 
@@ -51,7 +52,7 @@ export const Private = () => {
                     <i className="fas fa-spinner fa-spin"></i> Loading...
                 </div>
             ) : (
-                <div className="alert alert-success">
+                <div className="alert">
                     <h1>{msg}</h1>
                 </div>
             )}

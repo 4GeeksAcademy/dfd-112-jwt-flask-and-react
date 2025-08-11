@@ -53,8 +53,6 @@ input[type="text"],
 input[type="email"],
 input[type="password"],
 .form-control {
-    background-color: #68bad0;
-    color: #ffffff;
     border: 1px solid #424242;
     border-radius: 6px;
     padding: 12px 14px;
@@ -85,7 +83,6 @@ button, .btn {
 .btn-success {
     background-color: #43a047;
     color: #fff;
-    margin-top: 10px;
 }
 
 .btn-success:hover {
@@ -139,22 +136,8 @@ button, .btn {
     100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
 }
 
-.favorites-form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 25px;
-    gap: 10px;
-}
 
-.favorites-box {
-    background-color: #1f1f1f;
-    border: 1px solid #333;
-    border-radius: 8px;
-    padding: 25px 20px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.3);
-    margin-top: 20px;
-}
+
 
 
 .list-group {

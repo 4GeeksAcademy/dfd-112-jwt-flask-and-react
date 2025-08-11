@@ -2,15 +2,8 @@
 import os
 from flask_admin import Admin
 from flask_admin.contrib.sqla import ModelView
-from .models import db, User, Favorite
+from .models import db, User
 
-
-########################################################################################
-# Optional: Customize Favorite model view if needed
-class FavoriteAdmin(ModelView):
-    form_columns = ['item_name', 'user']        # Expose item name and related user
-    column_list  = ['id', 'item_name', 'user']  # Show these columns in admin
-########################################################################################
 
 
 
@@ -22,7 +15,6 @@ def setup_admin(app):
     
     # Add your models here, for example this is how we add a the User model to the admin
     admin.add_view(ModelView(User, db.session))
-    admin.add_view(FavoriteAdmin(Favorite, db.session))
 
     # You can duplicate that line to add mew models
     # admin.add_view(ModelView(YourModelName, db.session))

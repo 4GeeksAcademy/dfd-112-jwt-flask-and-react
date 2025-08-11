@@ -2,7 +2,7 @@
 This module takes care of starting the API Server, Loading the DB and Adding the endpoints
 """
 from flask import Flask, request, jsonify, url_for, Blueprint
-from api.models import db, User, Favorite
+from api.models import db, User
 from api.utils import generate_sitemap, APIException
 from flask_cors import CORS
 
@@ -103,48 +103,3 @@ def private_route():
         "msg": f"Welcome {user.email}!",
         "user": user.serialize()
     }), 200
-
-
-
-
-@api.route('/favorites', methods=['GET'])
-@jwt_required()
-def get_favorites():
-    user_id = get_jwt_identity()
-    favorites = Favorite.query.filter_by(user_id=user_id).all()
-    return jsonify({ "favorites": [fav.serialize() for fav in favorites] }), 200
-
-
-
-
-@api.route('/favorites', methods=['POST'])
-@jwt_required()
-def add_favorite():
-    data = request.get_json()
-    item_name = data.get("item_name")
-
-    if not item_name:
-        return jsonify({ "msg": "Item name is required" }), 400
-
-    user_id = get_jwt_identity()
-    new_fav = Favorite(item_name=item_name, user_id=user_id)
-    db.session.add(new_fav)
-    db.session.commit()
-
-    return jsonify(new_fav.serialize()), 201
-
-
-
-
-@api.route('/favorites/<int:id>', methods=['DELETE'])
-@jwt_required()
-def delete_favorite(id):
-    user_id = get_jwt_identity()
-    fav = Favorite.query.filter_by(id=id, user_id=user_id).first()
-
-    if not fav:
-        return jsonify({ "msg": "Favorite not found." }), 404
-
-    db.session.delete(fav)
-    db.session.commit()
-    return jsonify({ "msg": "Favorite deleted" }), 200
